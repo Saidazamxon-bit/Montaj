@@ -1,0 +1,11 @@
+node_modules/
+**/ch/
+**/prev/
+**/out/
+**/video_silent.mp4
+**/voice.wav
+**/music.wav
+**/sfx.wav
+**/sfx.json
+**/index.html
+!engine/base.html

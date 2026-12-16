@@ -1,0 +1,10 @@
+{
+  "name": "kino_bot_reels",
+  "voice": "voice.mp3",
+  "script": "script.md",
+  "pause": 0.16,
+  "extra_pause": {"2": 0.2, "4": 0.25, "8": 0.3, "12": 0.3, "13": 0.2, "18": 0.3, "23": 0.3, "25": 0.3, "28": 0.3},
+  "tail": 3.6,
+  "music": 2,
+  "asr_model": "medium"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "makefy-kinetik-reels",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kinetik-tipografiya Reels montaj to'plami (HTML/JS kadrlar -> puppeteer -> ffmpeg)",
+  "dependencies": { "puppeteer-core": "^23.0.0" }
+}
