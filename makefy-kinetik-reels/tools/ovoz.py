@@ -98,6 +98,9 @@ for k in names:
         cs = [c for c in CHK if c[0] >= prev_end - .02 and c[0] < s1 - .3]
         if len(cs) >= 2 and cs[0][1] - cs[0][0] < 1.3: a0 = cs[1][0] - .06
         nxt = [c for c in CHK if c[0] > s1 - .05]
+    # qo'shni so'zga (masalan yopishib aytilgan qator raqamiga) kirib ketmasin
+    if min(hit) > 0: a0 = max(a0, W[min(hit) - 1]['e'])
+    if max(hit) + 1 < len(W): a1 = min(a1, W[max(hit) + 1]['s'])
     a0 = max(0, a0); a1 = min(FL, a1); prev_end = a1 - .1
     # so'z vaqtlari: mos kelganlari ASR dan, qolganlari oraliqda taqsimlanadi
     ws = [o[1] for o in own if o and o[0] == k and o[1] not in ('—', '–')]

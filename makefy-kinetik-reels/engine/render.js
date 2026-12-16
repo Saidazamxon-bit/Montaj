@@ -18,7 +18,7 @@ if (!CHROME) { console.error('Chrome/Edge topilmadi: CHROME muhit o\'zgaruvchisi
   const ROOT = path.resolve(__dirname, '..'), rel = path.relative(ROOT, D).split(path.sep).join('/');
   const back = path.relative(D, ROOT).split(path.sep).join('/') + '/';
   fs.writeFileSync(path.join(D, 'index.html'), fs.readFileSync(path.join(__dirname, 'base.html'), 'utf8').replace('<base href="../../">', `<base href="${back}">`).split('{{P}}').join(rel));
-  const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new', args: ['--allow-file-access-from-files', '--hide-scrollbars', '--force-color-profile=srgb', '--autoplay-policy=no-user-gesture-required'] });
+  const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new', args: ['--allow-file-access-from-files', '--hide-scrollbars', '--force-color-profile=srgb', '--autoplay-policy=no-user-gesture-required', ...(process.getuid && process.getuid() === 0 ? ['--no-sandbox'] : [])] });
   const page = await browser.newPage();
   await page.setViewport({ width: 1080, height: 1920, deviceScaleFactor: 1 });
   page.on('pageerror', e => console.error('PAGEERR', e.message));
