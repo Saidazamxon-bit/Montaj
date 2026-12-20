@@ -7,6 +7,15 @@ Tayyor kadrlar: `assets/katalog_elementlar.jpg`.
 
 ---
 
+## 0. Harakat uslubi (MOTION v2)
+Har video o'zi xilma-xil bo'ladi — `scenes.js` ni o'zgartirish shart emas:
+- **O'tishlar:** `blob`, `circle` (doira ochiladi), `split` (tepa/past panellar), `wipe`, `stripes` (gorizontal chiziqlar), `bars` (vertikal ustunlar), `whip`, `zoom` (kameraga sho'ng'ish), `cut`. `bgAt(t, tema, 'auto')` — navbatdagisini o'zi tanlaydi.
+- **Fon:** `light`, `dark`, `green` + yangi `navy` (Makefy sayti rangi). Fonda to'r sekin suzadi, yumshoq yashil dog'lar harakatlanadi.
+- **Matn kirishi** guruhdan guruhga almashadi: `pop`, `rise` (pastdan niqob ichidan), `slam` (urg'u so'z zarba bilan tushadi + silkinish), `slide` (yondan, qiyshiq), `type` (harfma-harf), `track` (harflar oralig'i yig'iladi). Chiqishi: `blur`, `up`, `shrink`. Ro'yxat: `TXT.modes`, `TXT.exits`.
+- **Kamera** har qatorda boshqacha: yaqinlashish, uzoqlashish, chapga/o'ngga panorama, qiyalik (`CAM`).
+- **selBox** kirishi navbat bilan: soft, pop, left, zoom, right, drop (`o.kind` bersangiz — o'sha).
+- `MOTION.remix = true` — scenes.js dagi `blob/wipe/whip/dark` ham navbat bilan yangi turlarga almashadi. Eski ko'rinish kerak bo'lsa scenes.js boshida: `MOTION.remix = false; MOTION.camera = false; MOTION.ambient = false; TXT.modes = ['pop']; TXT.exits = ['blur'];`
+
 ## 1. Fon va o'tishlar
 
 | Funksiya | Nima qiladi |
