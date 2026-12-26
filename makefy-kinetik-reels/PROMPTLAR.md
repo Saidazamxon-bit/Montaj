@@ -2,6 +2,8 @@
 
 Claude Code'da shu to'plam papkasini oching va kerakli promptni nusxalang. `[...]` joylarini o'zingiz to'ldirasiz.
 
+> To'liq avtomatik jarayon (g'oya → tasdiq → ssenariy → ovoz → video): **AVTO_PROMPT.md**
+
 ---
 
 ## 1. Ssenariy (ovoz uchun matn)
