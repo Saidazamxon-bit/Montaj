@@ -40,6 +40,9 @@ K={'whoosh':[kit(f'whoosh{i}') for i in(1,2,3)],'pop':[kit('pop1'),kit('pop2')],
 'thud':[nrm(np.sin(2*np.pi*np.cumsum(45+110*np.exp(-tt(.5)*25))/SR)*np.exp(-tt(.5)*9)+.25*flt(nz(.5),'low',700)*np.exp(-tt(.5)*30))],'stamp':[nrm(np.sin(2*np.pi*np.cumsum(50+200*np.exp(-tt(.5)*35))/SR)*np.exp(-tt(.5)*10)+.5*flt(nz(.5),'band',[500,3000])*np.exp(-tt(.5)*40))],
 'suck':[nrm(gliss(f,f*2.6,.16,7)) for f in(420,500,590,660)],'scan':[nrm(np.sin(2*np.pi*np.cumsum(900+500*sn(1.6,tt(1.1)))/SR)*np.sin(np.pi*tt(1.1)/1.1))*.5],'cash':[nrm(two(tones([(1568,.5,.1)],.5),tones([(2093,.6,.25),(4186,.2,.12)],.8),.08))],
 'vibr':[vib],'snore':[snore()],'sip':[nrm(flt(nz(.5),'band',[1500,5000])*np.sin(np.pi*tt(.5)/.5)*(.6+.4*sn(24,tt(.5))))*.6]}
+def wv():
+    x=tt(.36);r=np.abs(sn(82.5,x))**6*flt(nz(.36),'band',[500,3800]);b=sn(165,x)+.5*sn(330,x)+.22*sn(495,x);return nrm((.75*b+1.1*nrm(r))*np.minimum(1,x/.03)*np.minimum(1,(.36-x)/.05)*(1+.12*sn(9,x)))
+K['wvib']=[wv(),wv(),wv()]
 G={'ding':.42,'whoosh':.7,'vibr':.5,'boom':.9,'suck':.5}
 c={}
 for e in J['sfx']:

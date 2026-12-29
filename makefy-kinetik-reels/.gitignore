@@ -12,3 +12,9 @@ node_modules/
 **/parts/
 **/render.log
 !engine/base.html
+**/plita/
+**/sinov/
+**/ekran/
+**/yozuv/
+real/**/poza.json
+__pycache__/
