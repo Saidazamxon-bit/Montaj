@@ -8,4 +8,7 @@ node_modules/
 **/sfx.wav
 **/sfx.json
 **/index.html
+**/soat_*/ui/
+**/parts/
+**/render.log
 !engine/base.html

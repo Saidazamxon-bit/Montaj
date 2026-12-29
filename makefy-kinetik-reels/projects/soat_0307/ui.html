@@ -1,0 +1,48 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:I;font-weight:500;src:url(fonts/inter-latin-500-normal.woff2)}@font-face{font-family:I;font-weight:700;src:url(fonts/inter-latin-700-normal.woff2)}@font-face{font-family:I;font-weight:800;src:url(fonts/inter-latin-800-normal.woff2)}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:2340px;overflow:hidden;background:#000;font:500 50px I;color:#fff;position:relative}
+.s{position:absolute;inset:0;overflow:hidden}.em{height:1.12em;vertical-align:-.2em}
+#isl{position:absolute;left:380px;top:34px;width:320px;height:90px;border-radius:50px;background:#000;z-index:9}
+#st{position:absolute;left:0;right:0;top:46px;padding:0 90px;font:700 48px I;display:flex;justify-content:space-between;z-index:8}
+.n{position:absolute;left:36px;width:1008px;height:262px;border-radius:64px;background:rgba(236,240,255,.93);color:#111;padding:36px 40px 0 236px}
+.n .ic{position:absolute;left:36px;top:46px;width:168px;height:168px;border-radius:40px;background:linear-gradient(#37BBFE,#007DBB)}
+.n b{font:800 58px I}.n i{position:absolute;right:44px;top:44px;font:500 40px I;color:#667}.n p{font:500 57px/1.25 I;margin-top:14px;white-space:nowrap;letter-spacing:-1.5px}
+.key{position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.16);font:500 96px/220px I;text-align:center}
+.dot{position:absolute;top:640px;width:44px;height:44px;border-radius:50%;border:5px solid #fff}
+.bb{position:absolute;left:30px;width:930px;height:592px;border-radius:50px 50px 50px 14px;background:#212D3B;padding:32px 40px}
+.bt{position:absolute;bottom:24px;height:116px;border-radius:26px;background:#33465A;font:700 44px/116px I;text-align:center}
+</style><body>
+<div class=s id=lock></div><div class=s id=pass></div><div class=s id=chat></div>
+<div class=s id=web style="background:#0d0e25"><div id=wv style="position:absolute;top:130px;left:0;width:1080px"><img src="../../assets/img/dokon_mobil.png" style="width:1080px;display:block"><div id=wb style="position:absolute;left:82px;top:884px;width:462px;height:112px;border-radius:30px;border:12px solid #3CE38A;box-shadow:0 0 50px #3CE38A"></div></div><div style="position:absolute;top:0;width:1080px;height:130px;background:#0d0e25"></div></div>
+<div id=st><span id=clk>03:07</span><span style="letter-spacing:2px">5G&nbsp; 64%</span></div><div id=isl></div>
+<script src=tl.js></script><script>
+const $=i=>document.getElementById(i),EM=(c)=>`<img class=em src="../../assets/emoji/${c}.png">`,cl=x=>Math.max(0,Math.min(1,x)),E=x=>1-Math.pow(1-cl(x),4);
+const PL='<svg viewBox="0 0 24 24" width=100% height=100%><path fill="#fff" d="M4.8 11.7 18.3 6.4c.7-.3 1.3.2 1.1 1.1l-2.3 10.8c-.2.8-.7 1-1.4.6l-3.5-2.6-1.7 1.7c-.2.2-.4.3-.7.3l.2-3.6 6.5-5.9c.3-.2 0-.4-.4-.2l-8.1 5.1-3.5-1.1c-.7-.2-.7-.7.3-1z"/></svg>';
+const N=(who,tx)=>`<div class=ic>${PL}</div><b>${who}</b> ${EM('2764')}<i>hozir</i><p>${tx}</p>`;
+const A=[['Shirinim','Zilola: 2 ta shirin bo‘sa '+EM('1f618')+'…'],['Shirinim','Madina: meni unutma '+EM('1f97a')+'…'],['Shirinim','Kamola: issiq quchoq '+EM('1f917')+'…']];
+const B=[['Shirinim','Yangi buyurtma: 1 ta tort '+EM('1f370')],['Shirinim','Yangi buyurtma: 3 ta kofe '+EM('2615')],['Shirinim','Yangi buyurtma: 2 ta tort '+EM('1f370')]];
+const C=[['Azizim','Sardor: 1 ta uchrashuv '+EM('1f60d')+'…'],['Azizim','Jasur: sensiz bo‘lmaydi '+EM('1f97a')+'…']];
+let html=`<div id=wall class=s></div><div style="position:absolute;top:250px;width:100%;text-align:center;font:500 54px I" id=dt></div><div style="position:absolute;top:300px;width:100%;text-align:center;font:700 290px I;letter-spacing:-10px">03:07</div>`;
+[A,B,C].forEach((g,k)=>g.forEach((x,i)=>html+=`<div class=n id=n${k}${i}>${N(...x)}</div>`));$('lock').innerHTML=html;
+let ph=`<div class=s style="background:linear-gradient(160deg,#1d2350,#0b0d20 60%,#2a1638)"></div><div id=dots class=s>`+[0,1,2,3].map(i=>`<div class=dot id=d${i} style="left:${366+i*101}px"></div>`).join('')+'</div>';
+for(let i=1;i<=10;i++){const d=i%10,c=d?(d-1)%3:1,r=d?Math.floor((d-1)/3):3;ph+=`<div class=key id=k${d} style="left:${140+c*290}px;top:${860+r*270}px">${d}</div>`}$('pass').innerHTML=ph;
+const M=[['2 ta «Shirin bo‘sa»','torti','1f370','Zilola'],['4 ta «Meni unutma»','muzqaymog‘i','1f366','Madina'],['1 ta «Issiq quchoq»','kofesi','2615','Kamola']];
+$('chat').innerHTML=`<div class=s style="background:linear-gradient(170deg,#0e1a27,#15121f)"></div>`+M.map((m,i)=>`<div class=bb id=o${i} style="top:${316+i*616}px"><div style="font:700 42px I;color:#6AB7F5">Yangi buyurtma · ${m[3]}</div><div style="font:800 78px I;letter-spacing:-2px;margin-top:14px;white-space:nowrap">${m[0]}</div><div id=z${i} style="display:flex;align-items:center;gap:30px;margin-top:20px;height:190px"><img src="../../assets/emoji/${m[2]}.png" style="height:180px"><span style="font:800 96px I;color:#FFD84D;letter-spacing:-3px">${m[1]}</span></div><div class=bt id=y${i} style="left:24px;width:436px">${EM('2705')} Tasdiqlash</div><div class=bt id=x${i} style="right:24px;width:436px">${EM('274c')} Bekor qilish</div></div>`).join('')
++`<div style="position:absolute;top:0;width:100%;height:290px;background:#1C2733"><div style="position:absolute;left:36px;top:136px;font:500 100px/110px I;color:#6AB7F5">‹</div><div style="position:absolute;left:110px;top:140px;width:124px;height:124px;border-radius:50%;background:linear-gradient(135deg,#FF8FB1,#FF4F7B);display:flex;align-items:center;justify-content:center"><img src="../../assets/emoji/1f370.png" height=80></div><div style="position:absolute;left:266px;top:142px;font:800 56px I">Shirinim ${EM('2764')}</div><div style="position:absolute;left:266px;top:214px;font:500 40px I;color:#8aa0b5">tort va shirinliklar · bot</div></div><div style="position:absolute;bottom:0;width:100%;height:150px;background:#1C2733;padding:44px 60px;color:#6d8194">Xabar</div>`;
+const press=(e,t,t0)=>{const q=(t-t0)/.22;e.style.transform=`scale(${q>0&&q<1?1-.09*Math.sin(q*3.14):1})`};
+window.ui=t=>{
+ const s=t<T.pass?'lock':t<T.open?'pass':t<T.bed?'chat':t<T.morn?'lock':t<T.night2?'web':'lock';
+ ['lock','pass','chat','web'].forEach(x=>$(x).style.display=x==s?'':'none');$('clk').textContent=s=='web'?'08:15':'03:07';$('clk').style.opacity=s=='lock'?0:1;
+ if(s=='lock'){const k=t<T.bed?0:t<T.night2?1:2,ts=[T.n,T.b,T.q][k];$('wall').style.background=k==2?'linear-gradient(160deg,#7a2352,#2a0d2a 60%,#a84a3c)':'linear-gradient(160deg,#27408f,#0d1230 55%,#4a2460)';$('dt').textContent=k==2?'Chorshanba, 30-dekabr':'Seshanba, 29-dekabr';
+  document.querySelectorAll('.n').forEach(e=>e.style.display='none');
+  ts.forEach((a,i)=>{const e=$('n'+k+i),q=E((t-a)/.4);if(t<a)return;e.style.display='';let y=760;for(let j=i+1;j<ts.length;j++)y+=286*E((t-ts[j])/.4);e.style.top=y+'px';e.style.transform=`translateY(${(1-q)*-160}px) scale(${.8+.2*q})`;e.style.opacity=q})}
+ if(s=='pass'){let c=0;for(let d=0;d<10;d++)$('k'+d).style.background='rgba(255,255,255,.16)';
+  const run=(ks,ds)=>ks.forEach((a,i)=>{if(t>=a)c=i+1;if(t>=a&&t<a+.2)$('k'+ds[i]).style.background='rgba(255,255,255,.75)'});
+  if(t<T.wrong+.55)run(T.k1,[1,5,0,8]);else run(T.k2,[1,2,3,4]);
+  for(let i=0;i<4;i++)$('d'+i).style.background=i<c?'#fff':'none';const q=t-T.wrong;$('dots').style.transform=`translateX(${q>0&&q<.5?Math.sin(q*50)*46*(1-q*2):0}px)`;
+  for(let i=0;i<4;i++)$('d'+i).style.borderColor=q>0&&q<.55?'#ff5160':'#fff'}
+ if(s=='chat'){for(let i=0;i<3;i++){const act=t<T.m[1]+.1?0:t<T.m[2]+.1?1:2,fo=t>T.wide?E((t-T.wide)/.5):0,of=i==act?0:1-fo;$('o'+i).style.filter=of?`blur(${of*14}px) brightness(${1-.45*of})`:'';const q=E((t-T.r[i])/.35),z=$('z'+i);z.style.filter=q<1?`blur(${(1-q)*34}px)`:'';z.style.opacity=.35+.65*q;z.firstChild.style.transform=`scale(${.7+.3*q+.18*Math.sin(cl((t-T.r[i])/.4)*3.14)})`;
+   const y=$('y'+i),ok=t>=T.tap[i]+.08;press(y,t,T.tap[i]);y.style.background=ok?'#25A35A':'#33465A';y.style.width=ok?'882px':'436px';y.innerHTML=ok?'Tasdiqlandi '+EM('2705'):EM('2705')+' Tasdiqlash';$('x'+i).style.display=ok?'none':''}}
+ if(s=='web'){const q=t-T.morn;$('wv').style.transform=`translateY(${(1-E(q/.9))*500}px)`;$('wb').style.opacity=t>T.install-.9?1:0;$('wb').style.transform=`scale(${1+.03*Math.sin(t*9)-(t>T.install&&t<T.install+.22?.1:0)})`;$('wb').style.background=t>T.install?'rgba(60,227,138,.4)':'none'}
+};
+</script>

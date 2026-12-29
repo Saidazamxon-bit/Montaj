@@ -1,0 +1,157 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:I;font-weight:700;src:url(fonts/inter-latin-700-normal.woff2)}@font-face{font-family:I;font-weight:800;src:url(fonts/inter-latin-800-normal.woff2)}@font-face{font-family:I;font-weight:900;src:url(fonts/inter-latin-900-normal.woff2)}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;background:#000;position:relative}canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#cap{position:absolute;left:60px;width:960px;text-align:center;font:800 76px/1.22 I;letter-spacing:-2px;color:#fff}
+#cap .l{display:block}#cap .l>span{display:inline-block}#cap.p .l{text-shadow:0 4px 30px #000,0 2px 8px rgba(0,0,0,.8)}#cap.b .l{display:table;margin:0 auto;background:rgba(8,9,16,.92);padding:10px 30px;border-radius:24px;margin-bottom:-4px}
+#cap em{font-style:normal;color:#FFD84D}#cap .w{display:inline-block;margin:0 .13em}
+.em{height:1em;vertical-align:-.15em}
+#z img{position:absolute}
+#end{position:absolute;inset:0;text-align:center;color:#fff;font-family:I}
+</style><body><canvas id=c width=1080 height=1920></canvas><div id=z></div><div id=cap></div>
+<div id=end><div style="position:absolute;top:430px;width:100%;font:800 72px/1.2 I;letter-spacing:-2px" id=e0>O‘z Telegram do‘koningizni<br>kod yozmasdan oching</div>
+<div id=e1 style="position:absolute;top:740px;width:100%;font:900 176px I;letter-spacing:-9px">make<span style="color:#1BE57F">fy</span>.uz</div>
+<div id=e2 style="position:absolute;top:1000px;width:100%;font:700 62px I;color:#cfe6ff">Telegramda: <b style="color:#5DBBFF">@makefybot</b></div>
+<div id=e3 style="position:absolute;top:1170px;left:240px;width:600px;height:150px;border-radius:75px;background:#1BE57F;color:#05250f;font:900 62px/150px I;letter-spacing:-1px;box-shadow:0 0 90px rgba(27,229,127,.55)">Boshlash bepul</div></div>
+<script src=tl.js></script><script src=cap.js></script>
+<script type=importmap>{"imports":{"three":"../../node_modules/three/build/three.module.js"}}</script>
+<script type=module>
+import * as X from 'three';
+const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),mix=(a,b,q)=>a+(b-a)*q,sm=x=>{x=cl(x);return x*x*x*(x*(6*x-15)+10)},eo=x=>1-Math.pow(1-cl(x),4),back=x=>{x=cl(x);return 1+2.4*Math.pow(x-1,3)+1.4*Math.pow(x-1,2)};
+const V=(x,y,z)=>new X.Vector3(x,y,z);
+const R=new X.WebGLRenderer({canvas:$('c'),antialias:false,alpha:false,preserveDrawingBuffer:true});R.setSize(1080,1920,false);R.shadowMap.enabled=true;R.shadowMap.type=X.PCFShadowMap;R.autoClear=false;
+const std=(c,r=.8,m=0,o={})=>new X.MeshStandardMaterial({color:c,roughness:r,metalness:m,...o});
+const canvasTex=(w,h,f,rep)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new X.CanvasTexture(c);t.colorSpace=X.SRGBColorSpace;t.anisotropy=8;if(rep){t.wrapS=t.wrapT=X.RepeatWrapping;t.repeat.set(...rep)}return t};
+let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+const noise=(x,y)=>Math.sin(x*1.7+y*.9)*.5+Math.sin(x*3.1-y*2.3+1)*.27+Math.sin(x*6.3+y*4.7+2)*.13+Math.sin(-x*9+y*11)*.06;
+// ---------- xona (orqa qatlam) ----------
+const bg=new X.Scene(),fg=new X.Scene();
+const add=(s,g,m,x,y,z,o={})=>{const e=new X.Mesh(g,m);e.position.set(x,y,z);e.castShadow=e.receiveShadow=true;if(o.r)e.rotation.set(...o.r);s.add(e);return e};
+const wallT=canvasTex(512,512,(c,w,h)=>{c.fillStyle='#56607e';c.fillRect(0,0,w,h);for(let i=0;i<16;i++){c.fillStyle=i%2?'rgba(255,255,255,.035)':'rgba(0,0,0,.05)';c.fillRect(i*32,0,32,h)}},[3,1]);
+add(bg,new X.PlaneGeometry(30,16),new X.MeshStandardMaterial({map:wallT,roughness:.95}),0,4,-9);
+add(bg,new X.PlaneGeometry(30,20),std('#3a2c28',.6),0,-3.4,-2,{r:[-Math.PI/2,0,0]});
+// karavot
+const RB=(w,h,d,r=.12)=>{const s=new X.Shape(),a=w/2-r,b=h/2-r;s.absarc(a,b,r,0,Math.PI/2);s.absarc(-a,b,r,Math.PI/2,Math.PI);s.absarc(-a,-b,r,Math.PI,1.5*Math.PI);s.absarc(a,-b,r,1.5*Math.PI,2*Math.PI);const g=new X.ExtrudeGeometry(s,{depth:d-.08,bevelEnabled:true,bevelSize:.04,bevelThickness:.04,bevelSegments:4,curveSegments:16});g.translate(0,0,-(d-.08)/2);return g};
+add(bg,RB(8.6,4.2,.5,.6),std('#6a4632',.7),-.2,.7,-8.4);
+for(let i=0;i<6;i++)add(bg,RB(1.25,3.1,.35,.3),std('#8a6046',.85),-3.7+i*1.4,.85,-8.05);
+add(bg,RB(8.4,1.5,6.5,.3),std('#8b93b8',.95),-.2,-1.5,-4.9);
+const pillow=(x,z)=>{const g=new X.SphereGeometry(1,48,32);const p=g.attributes.position;for(let i=0;i<p.count;i++){const a=p.getX(i),b=p.getY(i),c=p.getZ(i),s=v=>Math.sign(v)*Math.pow(Math.abs(v),.62);p.setXYZ(i,s(a)*1.65,s(b)*.42*(1-.25*a*a)+noise(a*3,c*3)*.05,s(c)*.95)}g.computeVertexNormals();return add(bg,g,std('#d9def2',.95),x,-.38,z,{r:[.42,0,0]})};
+pillow(-2.15,-7);pillow(1.75,-7);
+// er: bosh, soch, ko'zlar, ko'rpa
+const man=new X.Group();bg.add(man);man.position.set(-1.75,.42,-6.55);
+const H=(g,m,x,y,z,s=[1,1,1],r=[0,0,0])=>{const e=new X.Mesh(g,m);e.position.set(x,y,z);e.scale.set(...s);e.rotation.set(...r);e.castShadow=e.receiveShadow=true;man.add(e);return e};
+const S=new X.SphereGeometry(1,40,30),skin=std('#d99a76',.65),hair=std('#17120f',.75);
+H(S,skin,0,0,0,[.62,.7,.62]);H(S,hair,0,.2,-.13,[.68,.64,.62]);
+for(let i=0;i<26;i++){const a=i/26*Math.PI-0;H(new X.ConeGeometry(.12,.42,6),hair,Math.cos(a)*.56,.35+Math.sin(a)*.38,.12+.12*rnd(),[1,1,1],[.5,0,a-Math.PI/2+rnd()*.5])}
+H(S,skin,-.63,-.02,0,[.1,.17,.12]);H(S,skin,.63,-.02,0,[.1,.17,.12]);H(S,skin,0,-.1,.6,[.11,.14,.15]);
+for(const s of[-1,1])H(new X.CapsuleGeometry(.045,.2,4,10),hair,s*.24,.24,.555,[1,1,1],[0,0,Math.PI/2+s*.12]);
+const lids=[],eyes=[];for(const s of[-1,1]){const l=H(new X.TorusGeometry(.115,.022,8,20,Math.PI),std('#3a2018'),s*.24,.07,.585,[1,.55,1],[0,0,Math.PI]);lids.push(l);
+ const w=H(S,new X.MeshStandardMaterial({color:'#fff',roughness:.3,emissive:'#cdd8ff',emissiveIntensity:.35}),s*.24,.06,.5,[.165,.175,.13]);const pu=H(S,new X.MeshBasicMaterial({color:'#0a0705'}),s*.24,.06,.62,[.07,.075,.03]);eyes.push([w,pu,s])}
+const mouth=H(S,std('#4a1a18'),0,-.36,.52,[.12,.05,.06]);
+const bl=new X.PlaneGeometry(9,6.6,150,110);bl.rotateX(-Math.PI/2);const bp0=bl.attributes.position.array.slice();
+const blT=canvasTex(512,512,(c,w,h)=>{c.fillStyle='#7c4038';c.fillRect(0,0,w,h);c.fillStyle='#96564a';for(let i=0;i<8;i++)for(let j=0;j<8;j++)if((i+j)%2)c.fillRect(i*64,j*64,64,64)},[2.2,1.6]);
+const blanket=add(bg,bl,new X.MeshStandardMaterial({map:blT,roughness:.95,side:2}),-.2,-.55,-3.15);
+const breathe=t=>{const p=bl.attributes.position,b=1+.07*Math.sin(t*2.1);for(let i=0;i<p.count;i++){const x=bp0[i*3],z=bp0[i*3+2];const g=(cx,cz,sx,sz)=>Math.exp(-(((x-cx)/sx)**2)-(((z-cz)/sz)**2));
+ let y=g(-1.6,-1.7,1.35,1.7)*1.05*b+g(-1.5,1.2,.95,2)*.7+noise(x*1.3,z*1.3)*.09+noise(x*3+4,z*2.2)*.04;const e=Math.max(0,Math.abs(x)-4);y-=e*2.6;p.setY(i,y)}p.needsUpdate=true;bl.computeVertexNormals()};
+// deraza + oy
+const sky=n=>canvasTex(512,768,(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);(n?['#0a1440','#2a4a94']:['#8ec9ff','#ffe2b0']).forEach((k,i)=>g.addColorStop(i,k));c.fillStyle=g;c.fillRect(0,0,w,h);if(n){c.fillStyle='#fff';for(let i=0;i<90;i++){c.globalAlpha=rnd();c.fillRect(rnd()*w,rnd()*h,2.5,2.5)}c.globalAlpha=1;c.shadowColor='#cfe0ff';c.shadowBlur=60;c.beginPath();c.arc(300,210,62,0,7);c.fillStyle='#f6f3dd';c.fill()}else{c.shadowColor='#fff';c.shadowBlur=140;c.fillStyle='#fffbe8';c.beginPath();c.arc(270,420,80,0,7);c.fill()}});
+const skyN=sky(1),skyD=sky(0);const win=new X.MeshBasicMaterial({map:skyN});const wm=add(bg,new X.PlaneGeometry(3,4.4),win,3.6,4.6,-8.9);wm.castShadow=false;
+for(const[w,h,x,y]of[[3.3,.16,3.6,6.85],[3.3,.16,3.6,2.35],[.16,4.6,2.1,4.6],[.16,4.6,5.1,4.6],[.1,4.5,3.6,4.6],[3.1,.1,3.6,5]])add(bg,new X.BoxGeometry(w,h,.2),std('#c9cfe6',.6),x,y,-8.82);
+for(const s of[-1,1]){const g=new X.PlaneGeometry(1.5,6,60,1),p=g.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,Math.sin(p.getX(i)*17)*.13);g.computeVertexNormals();add(bg,g,std('#6b7599',.95,0,{side:2}),3.6+s*2.05,4.3,-8.5)}
+// devordagi to'y surati
+const pic=canvasTex(400,500,(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#f7d9b8');g.addColorStop(1,'#e5a07c');c.fillStyle=g;c.fillRect(0,0,w,h);c.fillStyle='#20253c';c.beginPath();c.arc(150,190,52,0,7);c.fill();c.fillRect(82,250,136,260);c.fillStyle='#fff';c.beginPath();c.arc(262,215,46,0,7);c.fill();c.beginPath();c.moveTo(262,240);c.lineTo(390,500);c.lineTo(150,500);c.fill();c.fillStyle='#8c4a33';c.beginPath();c.arc(262,222,33,0,7);c.fill();c.fillStyle='#e33c55';c.font='90px serif';c.fillText('♥',170,110)});
+add(bg,RB(1.75,2.15,.12,.06),std('#c79a52',.35,.5),-2.5,5.1,-8.85);add(bg,new X.PlaneGeometry(1.5,1.9),new X.MeshStandardMaterial({map:pic,roughness:.6}),-2.5,5.1,-8.74);
+// ---------- tumbochka (old qatlam) ----------
+const wood=canvasTex(1024,512,(c,w,h)=>{c.fillStyle='#7a4d31';c.fillRect(0,0,w,h);for(let i=0;i<260;i++){c.strokeStyle=`rgba(${rnd()>.5?'30,12,4':'190,130,85'},${.05+rnd()*.13})`;c.lineWidth=1+rnd()*3;c.beginPath();const y=rnd()*h;c.moveTo(0,y);for(let x=0;x<=w;x+=64)c.lineTo(x,y+Math.sin(x*.006+i)*9);c.stroke()}});
+add(fg,RB(3.6,1.9,.2,.1),new X.MeshStandardMaterial({map:wood,roughness:.42}),0,-.1,.15,{r:[-Math.PI/2,0,0]}).geometry.attributes.uv.array.forEach((v,i,a)=>a[i]=v*.28+.5);
+add(fg,new X.CylinderGeometry(.33,.36,.07,48),std('#dfe3ee',.35,.3),0,.035,.05);
+const stand=add(fg,RB(.34,1.1,.07,.1),std('#dfe3ee',.35,.3),0,.55,-.2,{r:[-.2,0,0]});
+// stakan
+const glass=new X.MeshStandardMaterial({color:'#cfe4ff',transparent:true,opacity:.22,roughness:.05,metalness:.2,side:2,depthWrite:false});
+add(fg,new X.CylinderGeometry(.17,.14,.5,40,1,true),glass,.72,.25,.1).castShadow=false;add(fg,new X.CylinderGeometry(.158,.138,.3,40),new X.MeshStandardMaterial({color:'#a9cdf5',transparent:true,opacity:.35,roughness:.05}),.72,.17,.1).castShadow=false;
+// ko'zoynak o'rniga: uzuk qutichasi va kitob
+add(fg,RB(.62,.12,.85,.02),std('#a83248',.7),-.78,.07,.12,{r:[0,.35,0]});add(fg,RB(.56,.1,.78,.02),std('#e8e0cc',.8),-.77,.18,.12,{r:[0,.1,0]});
+const ring=add(fg,new X.TorusGeometry(.055,.014,12,40),std('#ffcf5a',.18,1,{emissive:'#6b4300',emissiveIntensity:.4}),-.72,.25,.32,{r:[Math.PI/2,0,0]});
+// telefon
+const phone=new X.Group();fg.add(phone);const PW=.72,PH=1.56,rr=.105;
+const body=new X.Mesh(RB(PW+.0,PH+.0,.075,rr),std('#2b2f3a',.25,.85));body.castShadow=true;phone.add(body);
+const ss=new X.Shape();{const a=PW/2-rr,b=PH/2-rr;ss.absarc(a,b,rr,0,Math.PI/2);ss.absarc(-a,b,rr,Math.PI/2,Math.PI);ss.absarc(-a,-b,rr,Math.PI,1.5*Math.PI);ss.absarc(a,-b,rr,1.5*Math.PI,2*Math.PI)}
+const bez=new X.Mesh(new X.ShapeGeometry(ss,24),new X.MeshBasicMaterial({color:'#020203'}));bez.position.z=.0385;bez.scale.set(1.035,1.017,1);phone.add(bez);
+const sg=new X.ShapeGeometry(ss,24);{const p=sg.attributes.position,u=sg.attributes.uv;for(let i=0;i<p.count;i++)u.setXY(i,p.getX(i)/PW+.5,p.getY(i)/PH+.5)}
+const uc=document.createElement('canvas');uc.width=1080;uc.height=2340;const ux=uc.getContext('2d',{willReadFrequently:false}),ut=new X.CanvasTexture(uc);ut.colorSpace=X.SRGBColorSpace;ut.anisotropy=8;
+const scr=new X.Mesh(sg,new X.MeshBasicMaterial({map:ut}));scr.position.z=.0395;phone.add(scr);
+// ---------- yorug'lik ----------
+const both=f=>[f(bg),f(fg)];
+const hemi=both(s=>{const l=new X.HemisphereLight('#8fa2e8','#33222a',.5);s.add(l);return l});
+const moon=both(s=>{const l=new X.SpotLight('#9db8ff',260,40,.75,.6,1.7);l.position.set(6.5,8.5,1.5);l.target.position.set(-1.5,-.5,-5);s.add(l,l.target);l.castShadow=true;l.shadow.mapSize.set(2048,2048);l.shadow.bias=-.0006;l.shadow.normalBias=.03;return l});
+moon[1].position.set(3,4,-3);moon[1].target.position.set(0,0,0);moon[1].intensity=26;
+const rim=new X.PointLight('#6f8dff',5,6,1.6);rim.position.set(-1.4,1.7,-.9);fg.add(rim);
+const pl=new X.PointLight('#8fb0ff',1,5,1.6);fg.add(pl);const room=new X.PointLight('#88a4ff',0,22,1.3);room.position.set(.5,1.6,-3.2);bg.add(room);
+// ---------- post ----------
+const RT=(w,h,s=0)=>new X.WebGLRenderTarget(w,h,{type:X.HalfFloatType,samples:s});
+const A=RT(1080,1920,4),B=RT(1080,1920,4),a1=RT(540,960),a2=RT(540,960),b1=RT(540,960),b2=RT(540,960),g1=RT(270,480),g2=RT(270,480);
+const oc=new X.OrthographicCamera(-1,1,1,-1,0,1),qs=new X.Scene(),qm=new X.Mesh(new X.PlaneGeometry(2,2));qs.add(qm);
+const vs='varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}';
+const blur=new X.ShaderMaterial({uniforms:{m:{},d:{value:new X.Vector2()},th:{value:0}},vertexShader:vs,depthTest:false,blending:X.NoBlending,fragmentShader:'varying vec2 v;uniform sampler2D m;uniform vec2 d;uniform float th;void main(){vec4 s=vec4(0.);float w=0.;for(int i=-12;i<=12;i++){float f=float(i)/12.;float k=exp(-f*f*2.6);vec4 c=texture2D(m,v+d*f);c.rgb=max(c.rgb-th,0.);s+=c*k;w+=k;}gl_FragColor=s/w;}'});
+const fin=new X.ShaderMaterial({uniforms:{A:{},a:{},B:{},b:{},g:{},ka:{value:0},kb:{value:0},t:{value:0},dk:{value:0},gr:{value:0}},vertexShader:vs,depthTest:false,fragmentShader:`varying vec2 v;uniform sampler2D A,a,B,b,g;uniform float ka,kb,t,dk,gr;
+float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+vec3 sh(vec3 x){return mix(x,.75+.25*(1.-exp(-(x-.75)/.25)),step(.75,x));}
+void main(){vec3 c=mix(texture2D(A,v),texture2D(a,v),ka).rgb;vec4 f=mix(texture2D(B,v),texture2D(b,v),kb);c=c*(1.-f.a)+f.rgb;c+=texture2D(g,v).rgb*.55;
+vec2 q=v-.5;c*=1.-gr*dot(q,q)*1.5;c=sh(c);c=mix(c*12.92,1.055*pow(max(c,vec3(0.)),vec3(1./2.4))-.055,step(.0031308,c));c+=(h(v*917.+t)-.5)*.022;c*=1.-dk;gl_FragColor=vec4(c,1.);}`});
+const pass=(m,to)=>{qm.material=m;R.setRenderTarget(to);R.render(qs,oc)};
+const gb=(src,x,y,r,th=0)=>{blur.uniforms.th.value=th;blur.uniforms.m.value=src.texture;blur.uniforms.d.value.set(r/1080,0);pass(blur,x);blur.uniforms.th.value=0;blur.uniforms.m.value=x.texture;blur.uniforms.d.value.set(0,r/1920);pass(blur,y)};
+// ---------- kamera ----------
+const cam=new X.PerspectiveCamera(35,1080/1920,.02,60);
+const TH=.17710;                                   // tan(gorizontal yarim burchak)
+const SP=V(0,.86,.13),SQ=new X.Quaternion().setFromEuler(new X.Euler(-.2,0,0));   // turgan joyi
+const HP=V(0,2.0,1.3);
+const kf=(t,k)=>{let i=0;while(i<k.length-1&&t>=k[i+1][0])i++;const a=k[i],b=k[Math.min(i+1,k.length-1)];if(a===b)return a[1];const q=sm((t-b[0]+b[2])/b[2]);return a[1].map((x,j)=>mix(x,b[1][j],q))};
+// qo'ldagi telefon: [t,[u,v,kenglik(px), rx, ry, rz], o'tish davomiyligi]
+const HK=[[0,[540,1180,1200,.0,.0,0],1],[T.pick+.9,[540,1190,1270,-.03,.05,.012],1],[T.wrong+.6,[540,1190,1230,-.02,-.05,-.01],.9],
+ [T.open+.05,[430,640,900,-.1,.2,.02],.35],[T.r[0]+.05,[470,650,960,-.06,.1,.0],.35],[T.m[1]+.35,[430,1250,900,-.08,-.16,-.02],.45],[T.r[1]+.05,[490,1265,970,-.05,-.08,0],.35],
+ [T.m[2]+.35,[430,1860,900,-.08,.16,.02],.45],[T.r[2]+.05,[470,1875,960,-.05,.08,0],.35],[T.wide+.6,[540,809,1560,-.02,-.05,-.01],.7],[T.bed-.1,[540,822,1530,-.01,.05,.0],2.4]];
+const MK=[[T.morn,[540,1170,1500,-.05,.1,.01],1],[T.install-.9,[540,800,1230,-.03,.04,0],1.1],[T.night2,[540,860,1180,-.02,0,0],1.4]];
+const imgs={};window.need=t=>Math.min(Math.round(t*30),Math.round(T.dur*30)-1);
+const Z=$('z');for(let i=0;i<3;i++)Z.innerHTML+=`<img id=zz${i} src="../../assets/emoji/1f4a4.png" width=110>`;
+let capI=-1;
+window.film=async(t,dbg)=>{
+ const im=new Image();im.src='ui/'+String(need(t)).padStart(5,'0')+'.jpg';await im.decode();ux.drawImage(im,0,0);ut.needsUpdate=true;
+ const morn=t>=T.morn&&t<T.night2,bed=t>=T.bed&&t<T.morn,n2=t>=T.night2,hold=(t>=T.pick&&t<T.bed)||morn;
+ // telefon zarbi
+ const hits=[...T.n,...T.b,...T.q,T.buzz];let fl=0,vib=0;for(const h of hits)if(t>=h&&t<h+1.6){fl=Math.max(fl,Math.exp(-(t-h)*2.6));if(t<h+.42)vib=1}
+ const pick=hold?(morn?1:sm((t-T.pick)/.95)):0,vx=vib*Math.sin(t*190)*.006;
+ let k=morn?kf(t,MK):kf(t,HK);const hs=[Math.sin(t*1.3)*.012+Math.sin(t*2.9)*.004,Math.sin(t*1.05+1)*.016+Math.sin(t*3.3)*.004,Math.sin(t*.9+2)*.006];
+ const hq=new X.Quaternion().setFromEuler(new X.Euler(k[3]+hs[0],k[4]+hs[1],k[5]+hs[2]));
+ const wq=T.wrong;let wx=t>wq&&t<wq+.4?Math.sin((t-wq)*50)*.012*(1-(t-wq)/.4):0;for(const p of T.tap)if(t>p&&t<p+.2)wx+=.0;
+ phone.position.lerpVectors(SP,HP,pick).add(V(vx+wx,0,0));phone.quaternion.slerpQuaternions(SQ,hq,pick);phone.updateMatrixWorld();
+ // kamera
+ let cp,ct;
+ if(bed){const q=sm((t-T.bed)/3.8);cp=V(mix(.62,.5,q),mix(2.55,2.4,q),mix(4.9,4.2,q));ct=V(-.72,mix(1.0,.92,q),-3)}
+ else if(n2){const q=(t-T.night2)/(T.end-T.night2),e=sm((t-T.eyes-.1)/.5);cp=V(mix(.42,.6,e),mix(1.35,2.45,e),mix(4.1,4.6,e)-q*.4);ct=V(mix(-.03,-.72,e),mix(1.34,.95,e),mix(0,-3,e))}
+ else{const q=cl(t/T.pick),pu=T.n.reduce((s,a)=>s+(t>a?eo((t-a)/.5):0),0)/3;cp=V(.42-.24*q,1.3+.05*q,4.55-.3*q-.75*pu);ct=V(-.03,1.38-.12*pu,0)}
+ if(pick>0){const w=k[2]/1080*PW,d=w/2/TH;const f=V((k[0]/1080-.5)*PW,(.5-k[1]/2340)*PH,0);const lp=f.clone().applyQuaternion(hq.clone().slerp(new X.Quaternion(),.35)).add(HP);const c2=lp.clone().add(V(0,0,d));if(pick>=1){cp=c2;ct=lp}else{cp.lerp(c2,pick);ct.lerp(lp,pick)}}
+ const hh=pick>0?.25:1;cam.position.copy(cp).add(V(Math.sin(t*.9)*.012*hh,Math.sin(t*1.23+1)*.01*hh,0));cam.lookAt(ct);
+ // er
+ const aw=n2?eo((t-T.eyes)/.18):0;eyes.forEach(([w,p,s])=>{const bk=n2&&((t>32.45&&t<32.55)||(t>33.6&&t<33.7)||(t>33.85&&t<33.95))?.08:1;w.visible=p.visible=aw>.02;w.scale.y=.175*aw*bk;p.scale.y=.075*aw*bk;const look=n2?mix(0,.055,sm((t-T.eyes-.35)/.2)):0;p.position.x=s*.24+look;p.position.y=.06-look*.35});
+ lids.forEach(l=>l.visible=aw<.5);const br=Math.sin(t*2.1);man.position.y=.42+br*.012+(n2?eo((t-T.eyes)/.25)*.16:0);man.rotation.set(-.28+(n2?aw*.2:0),n2?.18*aw:.12,n2?0:.16);mouth.scale.y=n2?.03:.05+.035*br;breathe(t);
+ // yorug'lik
+ win.map=morn?skyD:skyN;const D=morn?1:0;hemi.forEach(h=>{h.intensity=D?2.6:.62;h.color.set(D?'#fff0dc':'#8c9ad8');h.groundColor.set(D?'#a88468':'#2a1c2c')});
+ moon[0].color.set(D?'#ffd9a0':'#9db8ff');moon[0].intensity=D?1500:330;moon[1].color.set(D?'#ffd9a0':'#9db8ff');moon[1].intensity=D?70:26;rim.intensity=D?0:5;
+ const ec=V(0,0,.6).applyQuaternion(phone.quaternion).add(phone.position);pl.position.copy(ec);pl.color.set(n2?'#ff9ac0':'#8fb0ff');pl.intensity=D?.3:.9+fl*2.6;room.color.set(n2?'#ff9ac0':'#88a4ff');room.intensity=D?0:3+fl*26;
+ body.material.color.set(n2?'#e79ab4':'#2b2f3a');
+ scr.material.color.setScalar(D?1:.9+fl*.25);
+ // chizish
+ R.setClearColor(0,1);R.setRenderTarget(A);R.clear();R.render(bg,cam);R.setClearColor(0,0);R.setRenderTarget(B);R.clear();R.render(fg,cam);
+ const end=eo((t-T.end)/.5),rb=pick>0?mix(16,30,pick):bed?2.5:n2?mix(13,3,sm((t-T.eyes-.1)/.5)):14,fb=0;
+ gb(A,a1,a2,mix(rb,36,end));gb(B,b1,b2,30);gb(B,g1,g2,90,.55);
+ const u=fin.uniforms;u.A.value=A.texture;u.a.value=a2.texture;u.B.value=B.texture;u.b.value=b2.texture;u.g.value=g2.texture;u.ka.value=cl((mix(rb,36,end)-1.5)/3);u.kb.value=end;u.t.value=t%7;u.gr.value=.9;
+ let dk=end*.62;for(const c of[T.bed,T.night2])if(t>=c-.12&&t<c+.2)dk=Math.max(dk,1-Math.abs(t-c)/.2);u.dk.value=dk;pass(fin,null);
+ // yozuv
+ const ci=CAP.findIndex(c=>t>=c[0]&&t<c[1]),el=$('cap');if(ci!==capI){capI=ci;if(ci<0)el.innerHTML='';else{const c=CAP[ci];el.className=c[4]?'b':'p';el.style.top=c[2]+'px';let on=0;el.innerHTML=c[3].split('|').map(l=>'<span class=l>'+l.split(' ').map(w=>{if(w[0]=='*'){on=1;w=w.slice(1)}const off=w.includes('*');w=w.replace('*','');const r=`<span class=w>${on?`<em>${w}</em>`:w}</span>`;if(off)on=0;return r}).join('')+'</span>').join('')}}
+ if(ci>=0){const c=CAP[ci],q0=ci==0?1:0;[...el.querySelectorAll('.w')].forEach((w,i)=>{const q=q0?1:back((t-c[0]-i*.055)/.24);w.style.transform=`scale(${.6+.4*q}) translateY(${(1-q)*26}px)`;w.style.opacity=q0?1:cl((t-c[0]-i*.055)/.1)});el.style.opacity=cl((c[1]-t)/.08);el.style.transform=c[4]?`scale(${.9+.1*back((t-c[0])/.25)})`:''}
+ // zzz
+ for(let i=0;i<3;i++){const e=$('zz'+i);const f=((t*.55+i/3)%1);const v=man.position.clone().add(V(.5,.7,.3)).project(cam);e.style.display=bed?'':'none';e.style.left=(v.x*.5+.5)*1080+f*120+Math.sin(f*7)*16+'px';e.style.top=(-v.y*.5+.5)*1920-60-f*230+'px';e.style.opacity=Math.min(f*5,1,(1-f)*3);e.style.transform=`scale(${.45+f*.7}) rotate(${Math.sin(f*6)*10}deg)`}
+ // yakun
+ $('end').style.display=t>=T.end?'':'none';[0,1,2,3].forEach(i=>{const q=back((t-T.end-.1-i*.16)/.4),e=$('e'+i);e.style.opacity=cl((t-T.end-.1-i*.16)/.12);e.style.transform=`translateY(${(1-q)*70}px) scale(${.85+.15*q+(i==3&&t>T.end+1.2?.025*Math.sin((t-T.end)*6):0)})`});
+};
+window.ready=Promise.all([700,800,900].map(w=>document.fonts.load(w+' 40px I'))).then(()=>1);
+</script>

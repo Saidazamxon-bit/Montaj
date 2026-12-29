@@ -1,0 +1,23 @@
+// Yozuvlar: [boshi, oxiri, y, matn]. *so'z* = sariq urg'u, | = yangi qator, box = qora tagli
+const CAP=[
+[0,2.7,250,"Soat *03:07.*|Erimning telefoniga|xabar keldi"],
+[2.95,4.8,330,"Zilolasi yetmagandek|*Madina* ham bor ekan"],
+[4.95,6.85,330,"*Kamola* kim yana?!"],
+[7.0,8.45,300,"Sekin telefonini oldim",1],
+[8.55,9.85,300,"Paroli *to‘y sanamizdir…*",1],
+[9.95,11.0,300,"Yo‘q ekan. *Zo‘r.*",1],
+[11.1,12.15,300,"*1234* ekan",1],
+[12.4,13.8,1330,"Zilolaga *shirin bo‘sa…*",1],
+[13.95,14.95,1330,"*…torti?*",1],
+[15.15,16.1,1330,"Madinani *unutma…*",1],
+[16.25,17.15,1330,"*…muzqaymog‘i?!*",1],
+[17.35,18.2,1330,"Kamolaga *quchoq…*",1],
+[18.35,19.25,1330,"*…kofesi.*",1],
+[19.6,21.1,180,"Bu erimning|*Telegram do‘koni* ekan",1],
+[21.25,23.1,180,"Uyat bo‘ldi.|*Hammasini tasdiqladim*",1],
+[23.35,24.9,300,"Erim uxlayapti"],
+[25.0,26.9,300,"Do‘koni esa *sotyapti*"],
+[27.1,28.9,1500,"Ertalab o‘zimga ham|*makefy.uz* da ochdim",1],
+[29.0,30.5,1500,"*Kod yozmasdan*",1],
+[30.75,32.6,300,"Ertasi kecha. *Soat 03:07*"],
+[32.75,34.9,300,"Endi *erim* uxlolmayapti"]];
