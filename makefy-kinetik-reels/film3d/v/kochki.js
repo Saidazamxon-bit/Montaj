@@ -2,7 +2,7 @@
 import {X,PI,cl,mix,sm,eo,ei,back,bounce,pr,V,seed,rnd,scene,hud,hemi,sun,sunBox,post,M,lit,grp,add,box,sph,cyl,cap,tor,pln,emo,EM,card,emoji,bubble,person,robot,pack,phone,camKeys} from '../kit.js';
 export const dur=23,end=19,endText='Savollarga javob beradigan<br>Telegram bot oching';
 export const caps=[[0,2.4,'1 ta mijoz so‘radi:|*Narxi qancha?*'],[2.5,4.6,'Keyin *10 ta* mijoz'],[4.7,8.4,'Keyin *100 ta*'],[8.5,10.6,'Hammasiga *o‘zingiz*|javob yozasizmi?'],[10.7,13.9,'*Telegram bot* esa|hammaga javob beradi'],[14,16.6,'Narxini aytadi,|*buyurtma* oladi'],[16.7,18.9,'Siz esa *choy* ichasiz']];
-const N=100,TT=[.25];for(let i=1;i<10;i++)TT.push(2.5+i*.19);for(let i=10;i<N;i++)TT.push(4.7+3.6*Math.pow((i-10)/90,.72));
+const N=100,TT=[-.25];for(let i=1;i<10;i++)TT.push(2.5+i*.19);for(let i=10;i<N;i++)TT.push(4.7+3.6*Math.pow((i-10)/90,.72));
 const OUT=i=>11.5+3.7*Math.pow(i/N,.85);
 export const music=[[0,4.6,'tick'],[4.7,8.4,'tense'],[11.0,18.9,'groove'],[19,22.9,'groove']];
 export const sfx=[...TT.filter((_,i)=>i<10||i%3==0).map((t,i)=>[t+.32,'pop',i<10?.6:.3,(i%5-2)*.2]),[8.4,'boom',.7],[8.9,'sad',.5],[10.75,'whoosh',.5],[11.1,'thud',.8],...Array.from({length:25},(_,i)=>[OUT(i*4)+.3,'suck',.35,.2]),...Array.from({length:12},(_,i)=>[12+i*.33,'ding',.25]),[16.8,'pop',.5],[17.4,'sip',.4],[19,'whoosh',.4]];
