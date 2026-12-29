@@ -48,7 +48,7 @@ def shotA(t):
             kq,L,g,s,r=key(k);M=cv2.getPerspectiveTransform(kq,q);wp=lambda a,b=0:cv2.warpPerspective(a,M,(W,HH),borderMode=cv2.BORDER_CONSTANT,borderValue=b)
             G_=wp(g)[...,None];f=f+w*(wp(L)+(1-G_)*A*wp(r,(1,1,1)));S=S+w*wp(s)[...,None]
         U=wui(u,q)
-        o=o+light(f,U*on,S)
+        o=o+light(f*(1-.55*sm((t-7.5)/.3)*S),U*on,S)
     return o/n
 @functools.lru_cache(1)
 def noise():
@@ -80,7 +80,7 @@ _y,_x=np.mgrid[0:HH,0:W].astype(f32);VIG=(1-.30*np.clip(((_x/W-.5)**2*1.6+(_y/HH
 def frame(t):
     hx=2.2*math.sin(t*1.3)+1.4*math.sin(t*2.9+1);hy=2*math.sin(t*1.1+2)+1.2*math.sin(t*3.3);hr=.10*math.sin(t*.9)
     if t<CUT2:
-        d=t-V.THUD;k=math.exp(-d*11) if d>0 else 0;f=cam(shotA(t)*1.12,1.02+.05*sm(t/8.5),540,1100,hx+9*k*math.sin(d*85),hy+17*k*math.cos(d*95),hr)
+        d=t-V.THUD;k=math.exp(-d*11) if d>0 else 0;f=cam(shotA(t)*1.12,1.15-.12*sm((t-1)/7),570,640,hx+9*k*math.sin(d*85),hy+17*k*math.cos(d*95),hr)
     elif t<CUT3:f=cam(shotB(t),1.02+.07*(t-CUT2)/(CUT3-CUT2),540,1010,hx,hy+52,hr)
     else:
         f=cam(shotC(t),1.02+.06*(t-CUT3)/(DUR-CUT3),600,1050,hx,hy+66,hr);e=sm((t-END)/.5)

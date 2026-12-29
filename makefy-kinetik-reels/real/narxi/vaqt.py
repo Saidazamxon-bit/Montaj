@@ -20,9 +20,8 @@ def phone(t):
     if b:x+=b*.006*math.sin(i*2.4);rz+=b*.007*math.sin(i*2.9+1);y+=b*.004*math.sin(i*1.7)
     z=.0425;rx=0
     if t>TIP:
-        u=t-TIP;rx=min(1.45,3.6*u*u+.25*u);s=0 if u<.32 else (u-.32)
-        # qirra atrofida aylanadi, keyin sirg'alib tushadi
-        ed=-1.25;d=y-ed-.35*s-1.6*s*s;yy=ed+d*math.cos(rx)-.0425*math.sin(rx)*-1*0;zz=.0425*math.cos(rx)+d*math.sin(rx)
-        y=yy-.25*s;z=zz-14*s*s
+        u=t-TIP;rx=1.32*math.tanh((3.6*u*u+.25*u)/1.32);s=0 if u<.32 else (u-.32)
+        # stol qirrasiga suyanib ag'dariladi, keyin faqat o'z o'qi bo'ylab sirg'alib tushadi (stol ichidan o'tmaydi)
+        ed=-1.25;d=y-ed-.3*s-13*s*s;y=ed+d*math.cos(rx)-.046*math.sin(rx);z=.0425*math.cos(rx)+d*math.sin(rx)
     return x,y,z,rx,rz
 if __name__=='__main__':json.dump(dict(N=N,CUT1=CUT1,CUT2=CUT2,CUT3=CUT3,END=END,DUR=DUR,THUD=THUD),open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'vaqt.json'),'w'));print(len(N))
