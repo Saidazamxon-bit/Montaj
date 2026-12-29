@@ -1,0 +1,12 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:I;font-weight:700;src:url(fonts/inter-latin-700-normal.woff2)}@font-face{font-family:I;font-weight:800;src:url(fonts/inter-latin-800-normal.woff2)}@font-face{font-family:I;font-weight:900;src:url(fonts/inter-latin-900-normal.woff2)}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;background:#000;position:relative;color:#fff;font-family:I}canvas{position:absolute;left:0;top:0}
+#cap{position:absolute;left:40px;width:1000px;text-align:center;font:900 84px/1.16 I;letter-spacing:-3px}
+#cap .l{display:block}#cap em{font-style:normal;color:#FFD93B}#cap .w,.ol{-webkit-text-stroke:16px #10131f;paint-order:stroke fill}#cap .w{display:inline-block;margin:0 .16em}
+#hud,#end{position:absolute;inset:0;text-align:center}.em{height:1em;vertical-align:-.14em}
+</style><body><canvas id=c width=1080 height=1920></canvas><div id=hud></div><div id=cap></div>
+<div id=end><div id=e0 style="position:absolute;top:420px;width:100%;padding:0 60px;font:800 66px/1.25 I;letter-spacing:-2px"></div><div id=e1 style="position:absolute;top:720px;width:100%;font:900 180px I;letter-spacing:-9px">make<span style="color:#1BE57F">fy</span>.uz</div><div id=e2 style="position:absolute;top:985px;width:100%;font:700 62px I">Telegramda: <b style="color:#6cc4ff">@makefybot</b></div><div id=e3 style="position:absolute;top:1150px;left:230px;width:620px;height:156px;border-radius:78px;background:#1BE57F;color:#05250f;font:900 66px/156px I;letter-spacing:-1px;box-shadow:0 0 90px rgba(27,229,127,.5)">Boshlash bepul</div></div>
+<script type=importmap>{"imports":{"three":"../node_modules/three/build/three.module.js","three/":"../node_modules/three/"}}</script>
+<script type=module>
+const n=new URLSearchParams(location.search).get('v');const k=await import('./kit.js');await k.boot(await import(`./v/${n}.js`));window.OK=1;
+</script>
