@@ -134,9 +134,10 @@ def frame(t):
     if e:f=cv2.resize(G(cv2.resize(f,(270,480),interpolation=3),1+9*e),(W,HH),interpolation=cv2.INTER_CUBIC)*e*(.27 if day else .42)+f*(1-e)
     if t>a and n and t-a<.10:f=f*(1+.5*(1-(t-a)/.10))
     f=np.clip(f,0,300)*VIG
+    f=f*(1-(.72 if day else .55)*TOP*(1-e))
     for i,(x,y,_) in enumerate(J['caps']):
         q=eo((t-x)/.35)*cl((y-t)/.14)
-        if q>0:f=f*(1-(.72 if day else .55)*TOP*q);f=over(f,f'{FN}_{i}',q,(1-eo((t-x)/.4))*34)
+        if q>0:f=over(f,f'{FN}_{i}',q,(1-eo((t-x)/.4))*34)
     for i in range(4):
         q=eo((t-END-.2-.16*i)/.45)
         if q>0:f=over(f,f'e{i}' if i else FN+'_e',q,(1-q)*46)
