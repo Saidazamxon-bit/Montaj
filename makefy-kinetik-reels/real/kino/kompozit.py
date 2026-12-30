@@ -29,8 +29,8 @@ OB=dict(tel=(PW-.05,PH-.05,PT/2),chipta=(1.5,.63,.0),varaq=(1.48,2.1,0))
 def key(j,base):
     P,A=plate(j),plate(base);s,g=mask(j);w=1-np.clip(cv2.dilate(g,np.ones((5,5)))*1.2,0,1)[...,None]
     r=np.clip((P+5)/(A+5),.15,1.6);r=G(r*w,5)/(G(w,5)[...,None]+1e-4);n=G(w,5)[...,None];k=np.clip(n*30,0,1);r=r*k+(1-k);nm=SC['A']['mov'];p=nm[1][int(j[2:])]
-    if nm[0]!='tel':r=np.minimum(r,1.0)
-    return quad(base,p,*OB[nm[0]])[0],np.clip(P-(1-g)*A*r,0,255),g,s,r
+    if nm[0]!='tel':r=1-(.42 if nm[0]=='varaq' else .3)*G(cv2.warpAffine(g[...,0],f32([[1,0,5],[0,1,13]]),(W,HH)),15)[...,None]*f32([.92,1,1.05])
+    return quad(base,p,*OB[nm[0]])[0],np.clip(P-(1-g)*A*r,0,255)*(1 if nm[0]=='tel' else (g>.02).astype(f32)),g,s,r
 @functools.lru_cache(2)
 def uiL(i):return rd(f'ekran/{FN}/{min(int((END+.55)*30),max(0,i)):05d}.jpg')
 UQ=f32([[0,0],[1080,0],[1080,2340],[0,2340]])
@@ -125,7 +125,9 @@ def frame(t):
     for k in SHK:
         d=t-k
         if 0<d<.6:hx+=9*math.exp(-d*11)*math.sin(d*85);hy+=12*math.exp(-d*11)*math.cos(d*95)
-    if s=='A':f=cam(shotA(t,s,a),1.03+.05*u if FN=='mafia' else 1.18-.09*sm(u) if n==0 else 1.05+.06*u,560,900,hx,hy,hr)
+    if s=='A' and FN=='mafia':f=cam(shotA(t,s,a),1.03+.45*sm((t-3.2)/1.5)+.02*u,690,1120,hx,hy,hr)
+    elif s=='A' and FN in('kino','guruh'):f=cam(shotA(t,s,a),1.24+.22*sm((t-a)/4),540,840,hx,hy,hr)
+    elif s=='A':f=cam(shotA(t,s,a),1.03+.05*u if FN=='mafia' else 1.18-.09*sm(u) if n==0 else 1.05+.06*u,560,900,hx,hy,hr)
     elif s=='B':f=cam(shotB(t,s,a),1.02+.07*u,540,1010,hx,hy+52,hr)
     else:f=cam(shotC(t,s,a),1.02+.06*u,600,1050,hx,hy+66,hr)
     day=SC[s]['n']=='kun';e=sm((t-END)/.5)
